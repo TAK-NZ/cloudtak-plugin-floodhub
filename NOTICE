@@ -1,0 +1,20 @@
+cloudtak-plugin-floodhub
+
+This plugin is licensed under the GNU Affero General Public License v3.0 only. See LICENSE.
+
+The plugin imports the plugin API of the CloudTAK app (@tak-ps/cloudtak, which the app resolves to
+app/plugin.ts) and the app's own UI libraries, and it is compiled into the CloudTAK web bundle, so the
+built CloudTAK web bundle that includes it is a combined work under AGPL-3.0.
+
+Not affiliated
+Flood Hub is a service of Google. This project is not affiliated with, endorsed by or sponsored by
+Google or the TAK Product Center. It shows data that etl-floodhub takes from the Flood Hub API, which is
+subject to Google's terms for that API. The plugin does not call that API itself.
+
+Artwork
+This repository contains no artwork. The chart is drawn in SVG by the plugin, and the icons are from
+@tabler/icons-vue.
+
+Third-party material
+The plugin uses icons from @tabler/icons-vue (MIT, https://tabler.io/icons), which is a dependency of
+the CloudTAK app and is not bundled in this repository.

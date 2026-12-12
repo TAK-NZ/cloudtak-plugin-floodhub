@@ -1,0 +1,13 @@
+{
+  "name": "cloudtak-plugin-floodhub",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "CloudTAK plugin: a Flood tab on the page of a Google Flood Hub gauge, with the forecast chart, the thresholds and the gauge information",
+  "license": "AGPL-3.0-only",
+  "main": "index.ts",
+  "scripts": {
+    "lint": "cd ../.. && npx eslint --config eslint.config.js plugins/cloudtak-plugin-floodhub",
+    "check": "cd ../.. && npx vue-tsc",
+    "test": "cd ../.. && npx vitest run plugins/cloudtak-plugin-floodhub"
+  }
+}

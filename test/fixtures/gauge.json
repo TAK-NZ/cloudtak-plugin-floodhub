@@ -1,0 +1,36 @@
+{
+    "id": "floodhub-subhybas_5120625060",
+    "properties": {
+        "callsign": "Flood Gauge — SEVERE (FALL) [High confidence]",
+        "center": [169.63541666666117, -46.168750000000045, 0],
+        "extensions": {
+            "floodhub": {
+                "_attributes": {
+                    "version": "1",
+                    "gaugeId": "subhybas_5120625060",
+                    "source": "HYBAS",
+                    "qualityVerified": true,
+                    "severity": "SEVERE",
+                    "googleSeverity": "SEVERE",
+                    "trend": "FALL",
+                    "unit": "m³/s",
+                    "issued": "2026-12-12T01:33:36.082Z",
+                    "inundationMap": false
+                },
+                "thresholds": {
+                    "_attributes": { "aboveNormal": "1650.4", "severe": "2123.9", "extreme": "2791.5" }
+                },
+                "period": [
+                    { "_attributes": { "start": "2026-12-10T00:00:00.000Z", "end": "2026-12-11T00:00:00.000Z", "value": "1775", "severity": "ABOVE_NORMAL" } },
+                    { "_attributes": { "start": "2026-12-11T00:00:00.000Z", "end": "2026-12-12T00:00:00.000Z", "value": "1973.2", "severity": "ABOVE_NORMAL" } },
+                    { "_attributes": { "start": "2026-12-12T00:00:00.000Z", "end": "2026-12-13T00:00:00.000Z", "value": "2170.2", "severity": "SEVERE", "lead": "0", "confidence": "High" } },
+                    { "_attributes": { "start": "2026-12-13T00:00:00.000Z", "end": "2026-12-14T00:00:00.000Z", "value": "2134.8", "severity": "SEVERE", "lead": "1", "confidence": "High" } },
+                    { "_attributes": { "start": "2026-12-14T00:00:00.000Z", "end": "2026-12-15T00:00:00.000Z", "value": "1930.8", "severity": "ABOVE_NORMAL", "lead": "2", "confidence": "High" } },
+                    { "_attributes": { "start": "2026-12-15T00:00:00.000Z", "end": "2026-12-16T00:00:00.000Z", "value": "1705.1", "severity": "ABOVE_NORMAL", "lead": "3", "confidence": "Medium" } },
+                    { "_attributes": { "start": "2026-12-16T00:00:00.000Z", "end": "2026-12-17T00:00:00.000Z", "value": "1518.3", "lead": "4", "confidence": "Medium" } },
+                    { "_attributes": { "start": "2026-12-17T00:00:00.000Z", "end": "2026-12-18T00:00:00.000Z", "value": "1376.3", "lead": "5", "confidence": "Medium" } }
+                ]
+            }
+        }
+    }
+}
