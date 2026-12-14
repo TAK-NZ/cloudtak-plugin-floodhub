@@ -11,7 +11,7 @@ The markers come from [etl-floodhub](https://github.com/TAK-NZ/etl-floodhub). Th
 * **Chart**, as Flood Hub's: the discharge (or the water level, for a gauge that reports one) against the date. What has happened is a solid line over a filled area, what is forecast is a dotted line over a fainter area, with a dashed line at **Now**. The thresholds are horizontal lines in the colours of the markers of their levels, with their values under the chart. The chart follows the clock, so a tab that stays open moves its Now line.
 * **Forecast table** with every period: when it starts, its value, a dot for the level it reaches and the confidence. Flood Hub's forecast gets less reliable with the days ahead, so each day carries its lead time and a High, Medium or Low confidence. The chart does not show that, the table does. Periods that are over are greyed out and the one in progress is marked Now.
 * **Gauge information**: whether it is a higher-confidence gauge, the gauge ID, the source, the position and whether an inundation map exists.
-* Times are in the time zone of the device, with the name of the zone in the table's header.
+* Times are in the time zone and on the clock of the user's settings (Settings, Display Preferences, or the organisation's default), with the name of the zone in the table's header. A CloudTAK without those settings shows them in the time zone of the device.
 * When the level of the marker is lower than the level Flood Hub reports, because the higher one comes from a forecast period that is over, the tab says so.
 
 The thresholds are named as the marker names them: **Above normal**, **Severe** and **Extreme**. Flood Hub calls the same three Warning, Danger and Extreme.

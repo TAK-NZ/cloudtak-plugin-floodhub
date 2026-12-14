@@ -1,3 +1,4 @@
+import { hostTime } from './hostTime.ts';
 import type { Severity } from './parse.ts';
 
 /** The levels as the callsign and remarks of the marker name them */
@@ -46,19 +47,36 @@ function parts(ms: number, timeZone: string | undefined, zone: boolean): (type: 
     return (type) => found.find((p) => p.type === type)?.value ?? '';
 }
 
-/** `Sat 12/12 13:00 NZDT`: the time a forecast period starts. Without the zone it is `Sat 12/12 13:00` */
+/** The time zone and the clock of the settings of the app, when the app has them: `2026-12-12 13:00 NZDT`, or without the zone `2026-12-12 13:00` */
+function appDay(ms: number, zone: boolean): string | undefined {
+    if (zone) return hostTime(ms, 'full');
+    const date = hostTime(ms, 'date');
+    const time = hostTime(ms, 'time');
+    return date !== undefined && time !== undefined ? `${date} ${time}` : undefined;
+}
+/**
+ * `Sat 12/12 13:00 NZDT`: the time a forecast period starts. Without the zone it is `Sat 12/12 13:00`. In the time zone and on the
+ * clock of the settings of the app when it has them (`2026-12-12 13:00 NZDT`), unless a time zone is given
+ */
 export function formatDay(ms: number, timeZone?: string, zone = true): string {
+    const app = timeZone === undefined ? appDay(ms, zone) : undefined;
+    if (app !== undefined) return app;
     const part = parts(ms, timeZone, zone);
     return `${part('weekday')} ${part('day')}/${part('month')} ${part('hour')}:${part('minute')}${zone ? ` ${part('timeZoneName')}` : ''}`;
 }
 
 /** `NZDT`: the name of the time zone at that time, which changes with daylight saving */
 export function zoneName(ms: number, timeZone?: string): string {
+    // The zone is the last word of a time that names it
+    const app = timeZone === undefined ? hostTime(ms, 'full')?.split(' ').pop() : undefined;
+    if (app) return app;
     return parts(ms, timeZone, true)('timeZoneName');
 }
 
 /** `12/12`, for the axis of the chart */
 export function formatAxisDate(ms: number, timeZone?: string): string {
+    const app = timeZone === undefined ? hostTime(ms, 'day') : undefined;
+    if (app !== undefined) return app;
     return new Intl.DateTimeFormat(undefined, { timeZone, day: 'numeric', month: 'numeric' }).format(new Date(ms));
 }
 
