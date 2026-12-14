@@ -41,7 +41,7 @@
             <div
                 v-if='gauge.issued !== undefined'
                 class='text-secondary small mb-2'
-                :title='new Date(gauge.issued).toLocaleString()'
+                :title='issuedTitle'
             >
                 Forecast issued {{ ago(gauge.issued, now) }}
             </div>
@@ -177,6 +177,7 @@ import { IconAlertTriangle, IconCircleCheck, IconMinus, IconTrendingDown, IconTr
 import FloodChart from './FloodChart.vue';
 import { SUPPORTED_VERSION } from './constants.ts';
 import { ago, formatDay, formatLatLng, formatValue, severityColour, severityName, trendName, zoneName } from './format.ts';
+import { hostTime } from './hostTime.ts';
 import { isUnsupported, parseFloodhub } from './parse.ts';
 import type { FloodGauge, FloodPeriod, Severity } from './parse.ts';
 import { peakOf, phaseOf } from './summary.ts';
@@ -199,6 +200,8 @@ const gauge = computed<FloodGauge>(() => {
     const current = result.value;
     return current && !isUnsupported(current) ? current.gauge : EMPTY;
 });
+// When the forecast was issued, in the time zone and on the clock of the settings of the app when it has them. The chart shows the gauge's own time
+const issuedTitle = computed(() => gauge.value.issued === undefined ? undefined : (hostTime(gauge.value.issued, 'full') ?? new Date(gauge.value.issued).toLocaleString()));
 
 const peak = computed(() => peakOf(gauge.value, now.value));
 

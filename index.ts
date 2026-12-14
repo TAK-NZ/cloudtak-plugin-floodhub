@@ -6,6 +6,7 @@ import FloodTab from './lib/FloodTab.vue';
 import { TAB_KEY } from './lib/constants.ts';
 import { tabsOf } from './lib/host.ts';
 import { hasFloodhub } from './lib/parse.ts';
+import { useHostTime } from './lib/hostTime.ts';
 
 type TabFeature = { id: string; properties: Record<string, unknown> };
 
@@ -46,6 +47,7 @@ class FloodhubPlugin implements PluginInstance {
 
 const plugin: PluginStatic = {
     async install(_app: App, api: PluginAPI): Promise<PluginInstance> {
+        useHostTime(api);
         return new FloodhubPlugin(api);
     },
 };
